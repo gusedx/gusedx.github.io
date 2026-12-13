@@ -30,6 +30,30 @@ Travel Planning Agent is an AI-powered full-stack web application designed to si
   - **Containerization**: Docker & Docker Compose
   - **Testing**: Pytest, Jest, React Testing Library, Playwright
 
+**Concierge**
+
+*Overview & Goals:*
+
+Concierge Agent Service is an HTTP backend microservice for building personalized conversational assistants powered by Google Gemini and orchestrated with LangGraph. The goal of this project is to provide a reusable, domain-agnostic conversational layer (suitable for travel, hospitality, e-commerce, customer support, and more) that handles chat turns while automatically learning and maintaining per-user preferences and per-conversation message history in MongoDB. Data is isolated per application (`app_id`), user (`user_id`), and conversation (`conversation_id`), and the assistant's persona and instructions can be customized via environment variables. Because the service does not authenticate incoming requests itself, it is intended to run on a trusted internal network behind an integrating backend that derives and authorizes application and user identifiers.
+
+*Main Features:*
+
+  - **Personalized Conversational Chat (`POST /chat`)**: Loads a user's stored preferences and recent conversation history to generate concise, context-aware replies
+  - **Automatic Preference Learning**: Uses structured LLM output to extract newly stated, updated, or forgotten preferences (`upserts` / `remove`) from user messages on a best-effort basis without blocking chat responses
+  - **Direct Preference Management API**: Retrieve, replace, or clear stored user preferences directly via `GET`, `PUT`, and `DELETE /users/{user_id}/preferences`
+  - **Multi-Application & Conversation Isolation**: Scopes preferences and message histories by `app_id`, `user_id`, and `conversation_id` so a single service instance can back multiple applications
+  - **Optional Live Web Search Tool**: Integrates with the Tavily Search API (`web_search`) when `TAVILY_API_KEY` is configured, enabling a bounded tool-calling loop for up-to-date real-world facts (opening hours, venues, prices, policies)
+  - **Customizable Persona & Settings**: Configure system prompt, Gemini model, temperature, history window, CORS origins, and search options via environment variables
+  - **Interactive OpenAPI UI & Modular Design**: Serves interactive Swagger documentation at `/docs`, a `/health` liveness probe, and a dependency-injected FastAPI factory (`create_app`) with `MongoStore` and `InMemoryStore` backends for isolated testing
+
+*Technology Stack:*
+
+  - **Backend**: Python 3.12, FastAPI, Uvicorn, Pydantic v2, Pydantic Settings, HTTPX
+  - **Agent Orchestration & AI Integration**: LangGraph, LangChain Core, LangChain Google GenAI (Google Gemini, defaulting to `gemini-3.5-flash-lite`), optional Tavily Search API
+  - **Database**: MongoDB 7 (PyMongo `AsyncMongoClient`)
+  - **Containerization**: Docker & Docker Compose
+  - **Testing**: Pytest, HTTPX
+  - 
 **TutorAgent**
 
 *Overview & Goals:*
