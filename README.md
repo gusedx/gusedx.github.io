@@ -8,7 +8,7 @@ Summary of my personal projects
   
 Travel Planning Agent is an AI-powered full-stack web application designed to simplify the entirety of the travel   itinerary creation process. The goal of this project is to provide a central hub where users can effortlessly manage travel destinations, explore specific places with instant AI-generated insights, and automatically construct structured daily itineraries, add notes and define preferences. A conversational concierge backed by a separate service (see the Concierge project below) allows users to ask questions and receive responses in a conversational way. Search results should be treated as AI-generated suggestions, not verified live availability.
 
-<img width="1912" height="826" alt="TravelPlanningAgentV2" src="assets/travel-planner-demo.gif" />
+<img width="1912" height="826" alt="Travel Planning Agent V2" src="assets/travel-planner-demo.gif" />
 
 
 *Main Features:*
@@ -35,6 +35,9 @@ Travel Planning Agent is an AI-powered full-stack web application designed to si
 *Overview & Goals:*
 
 Concierge Agent Service is an HTTP backend microservice for building personalized conversational assistants powered by Google Gemini and orchestrated with LangGraph. The goal of this project is to provide a reusable, domain-agnostic conversational layer (suitable for travel, hospitality, e-commerce, customer support, and more) that handles chat turns while automatically learning and maintaining per-user preferences and per-conversation message history in MongoDB. Data is isolated per application (`app_id`), user (`user_id`), and conversation (`conversation_id`), and the assistant's persona and instructions can be customized via environment variables. Because the service does not authenticate incoming requests itself, it is intended to run on a trusted internal network behind an integrating backend that derives and authorizes application and user identifiers.
+
+<img width="1912" height="826" alt="Concierge demo" src="assets/concierge-demo.gif" />
+
 
 *Main Features:*
 
