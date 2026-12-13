@@ -6,7 +6,7 @@ Summary of my personal projects
 
 *Overview & Goals:*
   
-Travel Planning Agent is an AI-powered full-stack web application designed to simplify the entirety of the travel   itinerary creation process. The goal of this project is to provide a central hub where users can effortlessly manage travel destinations, explore specific places with instant AI-generated insights, and automatically construct structured daily itineraries. The user can also search for flights and / or rail options for travel between two places at a specified date. Flight / train options including time and price are shown to the user. 
+Travel Planning Agent is an AI-powered full-stack web application designed to simplify the entirety of the travel   itinerary creation process. The goal of this project is to provide a central hub where users can effortlessly manage travel destinations, explore specific places with instant AI-generated insights, and automatically construct structured daily itineraries, add notes and define preferences. A conversational concierge backed by a separate service (see the Concierge project below) allows users to ask questions and receive responses in a conversational way. Search results should be treated as AI-generated suggestions, not verified live availability.
 
 <img width="1912" height="826" alt="TravelPlanningAgentV2" src="assets/travel-planner-demo.gif" />
 
@@ -18,15 +18,15 @@ Travel Planning Agent is an AI-powered full-stack web application designed to si
   - **AI Location Overviews**: Instantly generate detailed descriptions and insights for any place using a Large Language Model
   - **Smart Itinerary Generation**: Automatically generate and save detailed, structured, day-by-day travel itineraries based on selected places and your desired trip duration
   - **Notes**: Add detailed personalized notes for each place you plan to visit
-  - **Interactive UI**: Drag and drop functionality to reorder items
-  - **Responsive Design**: Works perfectly on both desktop and mobile devices
+  - **Interactive UI**: Move items up and down functionality to reorder items
+  - **Responsive Design**
   
   *Technology Stack:*
   
   - **Frontend**: React, Next.js, TypeScript, CSS Modules
   - **Backend**: Python, Flask
   - **Database**: MongoDB
-  - **AI Integration**: Configured GenAI API
+  - **AI Integration**: Google GenAI SDK (Gemini)
   - **Containerization**: Docker & Docker Compose
   - **Testing**: Pytest, Jest, React Testing Library, Playwright
 
