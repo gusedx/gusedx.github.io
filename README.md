@@ -156,12 +156,6 @@ Upload a spreadsheet with the following columns:
 - **External Services:**
   - [EODHD API](https://eodhd.com/) – real-time and historical ETF price data (free tier supported)
      
-**GarminAnalysis**
-    
-*Technology Stack:*
-  
- - **Frontend:** 
- - **Backend:** 
 
 ## **Older projects:** ##
 
