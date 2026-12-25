@@ -19,14 +19,14 @@ Travel Planning Agent is an AI-powered full-stack web application designed to si
   - **Smart Itinerary Generation**: Automatically generate and save detailed, structured, day-by-day travel itineraries based on selected places and your desired trip duration
   - **Notes**: Add detailed personalized notes for each place you plan to visit
   - **Conversational travel concierge** (via external `/chat` service)
-  - **Live AI-assisted flight and rail option search** with travel class and transport-mode filters
+  - **Live flight and rail option search powered by Tavily web search** and structured Gemini extraction, with origin/destination selection, departure date, travel class, transport-mode filters, and verified booking links
   - **Interactive UI**: Move items up and down functionality to reorder items
   - **Responsive Design**
   
   *Technology Stack:*
   
   - **Frontend**: React, Next.js, TypeScript, CSS Modules
-  - **Backend**: Python, Flask
+  - **Backend**: Python, Pydantic request/response validation, Flask
   - **Database**: MongoDB
   - **AI Integration**: Google GenAI SDK (Gemini), Tavily Search (`tavily-python`) for flight and rail options
   - **Containerization**: Docker & Docker Compose
